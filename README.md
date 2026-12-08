@@ -15,7 +15,6 @@ Built for a 2024 Frame (LS03D) with Lightroom Classic on macOS. Windows support 
    - **macOS:** in Terminal, run `sh FrameTV.lrplugin/setup.sh` (needs Python 3, which macOS offers to install if missing).
    - **Windows:** install Python 3 from [python.org](https://www.python.org/downloads/) (tick "Add python.exe to PATH"), then double-click `FrameTV.lrplugin\setup.bat`.
 3. In Lightroom: **File → Plug-in Manager → Add**, and pick the `FrameTV.lrplugin` folder.
-   Tip: on macOS, press **⌘⇧G** in the folder chooser to paste a path.
 
 ## Set up
 
