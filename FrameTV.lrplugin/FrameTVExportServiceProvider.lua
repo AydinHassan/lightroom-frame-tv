@@ -3,7 +3,7 @@ local LrPathUtils = import 'LrPathUtils'
 local LrTasks = import 'LrTasks'
 local LrView = import 'LrView'
 
-local python = LrPathUtils.child(_PLUGIN.path, 'venv/bin/python')
+local python = LrPathUtils.child(_PLUGIN.path, WIN_ENV and 'venv\\Scripts\\python.exe' or 'venv/bin/python')
 local script = LrPathUtils.child(_PLUGIN.path, 'frame.py')
 
 local provider = {
@@ -49,6 +49,9 @@ function provider.getCollectionBehaviorInfo(publishSettings)
 end
 
 local function quote(s)
+	if WIN_ENV then
+		return '"' .. s .. '"'
+	end
 	return "'" .. (s:gsub("'", "'\\''")) .. "'"
 end
 
@@ -57,7 +60,7 @@ local function run(host, args)
 		error('Set the TV IP address in the Samsung Frame TV publish service settings')
 	end
 	if not LrFileUtils.exists(python) then
-		error('Python environment missing: run setup.sh in ' .. _PLUGIN.path)
+		error('Python environment missing: run ' .. (WIN_ENV and 'setup.bat' or 'setup.sh') .. ' in ' .. _PLUGIN.path)
 	end
 	local base = LrFileUtils.chooseUniqueFileName(LrPathUtils.child(LrPathUtils.getStandardFilePath('temp'), 'frametv'))
 	local outFile, errFile = base .. '.out', base .. '.err'
@@ -66,6 +69,9 @@ local function run(host, args)
 		table.insert(parts, quote(arg))
 	end
 	local cmd = table.concat(parts, ' ') .. ' >' .. quote(outFile) .. ' 2>' .. quote(errFile)
+	if WIN_ENV then
+		cmd = '"' .. cmd .. '"'
+	end
 	local status = LrTasks.execute(cmd)
 	local out = LrFileUtils.readFile(outFile) or ''
 	local err = LrFileUtils.readFile(errFile) or ''

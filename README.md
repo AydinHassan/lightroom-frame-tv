@@ -6,17 +6,16 @@ A Lightroom Classic publish service that sends photos straight to the Art Mode "
 - Edit a published photo and re-publish: the old version on the TV is replaced.
 - Remove a photo from the collection and publish: it is deleted from the TV.
 
-Tested on a 2024 Frame (LS03D) with Lightroom Classic on macOS.
+Built for a 2024 Frame (LS03D) with Lightroom Classic on macOS. Windows support is included but untested.
 
 ## Install
 
 1. Download or clone this repo.
-2. In Terminal, run the setup script (needs Python 3, which macOS offers to install if missing):
-   ```
-   sh FrameTV.lrplugin/setup.sh
-   ```
+2. Run the setup script once:
+   - **macOS:** in Terminal, run `sh FrameTV.lrplugin/setup.sh` (needs Python 3, which macOS offers to install if missing).
+   - **Windows:** install Python 3 from [python.org](https://www.python.org/downloads/) (tick "Add python.exe to PATH"), then double-click `FrameTV.lrplugin\setup.bat`.
 3. In Lightroom: **File → Plug-in Manager → Add**, and pick the `FrameTV.lrplugin` folder.
-   Tip: in the folder chooser, press **⌘⇧G** to paste a path.
+   Tip: on macOS, press **⌘⇧G** in the folder chooser to paste a path.
 
 ## Set up
 
@@ -25,7 +24,7 @@ Tested on a 2024 Frame (LS03D) with Lightroom Classic on macOS.
 3. Drag photos into the **Frame TV** collection and click **Publish**.
 
 The first time you publish:
-- macOS asks whether Lightroom may find devices on your local network. Allow it.
+- macOS asks whether Lightroom may find devices on your local network (Windows may show a firewall prompt). Allow it.
 - The TV asks whether to allow "Lightroom". Accept it on the TV within 60 seconds.
 
 ## Tips
